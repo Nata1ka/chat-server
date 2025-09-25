@@ -17,12 +17,11 @@ public class AddServlet extends HttpServlet {
         String bufStr = new String(buf, StandardCharsets.UTF_8);
 
         Message msg = Message.fromJSON(bufStr);
-        if (msg != null ) {
+        if (msg != null && msg.getText() != null && !msg.getText().isEmpty() && msg.getFrom() != null && !msg.getFrom().trim().isEmpty()) {
             msgList.add(msg);
             resp.setStatus(HttpServletResponse.SC_OK); //200
         } else {
             resp.setStatus(HttpServletResponse.SC_BAD_REQUEST); // 400
-            return;
         }
     }
 
