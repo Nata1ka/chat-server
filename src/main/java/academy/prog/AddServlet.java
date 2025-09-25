@@ -9,31 +9,36 @@ import java.nio.charset.StandardCharsets;
 
 public class AddServlet extends HttpServlet {
 
-	private MessageList msgList = MessageList.getInstance();
+    private MessageList msgList = MessageList.getInstance();
 
-	@Override
-	protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
-		byte[] buf = requestBodyToArray(req); // json
+    @Override
+    protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+        byte[] buf = requestBodyToArray(req); // json
         String bufStr = new String(buf, StandardCharsets.UTF_8);
 
-		Message msg = Message.fromJSON(bufStr);
-		if (msg != null)
-			msgList.add(msg);
-		else
-			resp.setStatus(HttpServletResponse.SC_BAD_REQUEST); // 400
-	}
+        Message msg = Message.fromJSON(bufStr);
+        if (msg != null ) {
+            msgList.add(msg);
+            resp.setStatus(HttpServletResponse.SC_OK); //200
+        } else {
+            resp.setStatus(HttpServletResponse.SC_BAD_REQUEST); // 400
+            return;
+        }
+    }
 
-	private byte[] requestBodyToArray(HttpServletRequest req) throws IOException {
-        InputStream is = req.getInputStream();
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        byte[] buf = new byte[10240];
-        int r;
 
-        do {
-            r = is.read(buf);
-            if (r > 0) bos.write(buf, 0, r);
-        } while (r != -1);
+    private byte[] requestBodyToArray(HttpServletRequest req) throws IOException {
+        try (InputStream is = req.getInputStream();
+             ByteArrayOutputStream bos = new ByteArrayOutputStream()) {
 
-        return bos.toByteArray();
+            byte[] buf = new byte[10240];
+            int r;
+
+            while ((r = is.read(buf)) != -1) {
+                bos.write(buf, 0, r);
+            }
+
+            return bos.toByteArray();
+        }
     }
 }

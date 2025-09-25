@@ -12,7 +12,9 @@ public class GetListServlet extends HttpServlet {
     @Override
 	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws IOException {
 		String fromStr = req.getParameter("from");
+		String myLogin = req.getParameter("for");
 		int from = 0;
+
 		try {
 			from = Integer.parseInt(fromStr);
 			if (from < 0) from = 0;
@@ -23,14 +25,14 @@ public class GetListServlet extends HttpServlet {
 
 		resp.setContentType("application/json");
 		
-		String json = msgList.toJSON(from);
+		String json = msgList.toJSON(from, myLogin);
 		if (json != null) {
 			OutputStream os = resp.getOutputStream();
             byte[] buf = json.getBytes(StandardCharsets.UTF_8);
 			os.write(buf);
 
-			//PrintWriter pw = resp.getWriter();
-			//pw.print(json);
+		} else {
+			resp.setStatus(HttpServletResponse.SC_NO_CONTENT); // 204
 		}
 	}
 }

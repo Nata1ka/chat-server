@@ -23,8 +23,8 @@ public class MessageList {
 		list.add(m);
 	}
 	
-	public synchronized String toJSON(int n) {
-		if (n < 0 || n >= list.size()) return null;
-		return gson.toJson(new JsonMessages(list, n));
+	public synchronized String toJSON(int n, String myLogin) {
+		if (n < 0 || n >= list.size());
+		return gson.toJson(new JsonMessages(list, n, myLogin));
 	}
 }

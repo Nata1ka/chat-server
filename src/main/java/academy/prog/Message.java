@@ -20,8 +20,9 @@ public class Message {
 	private String to;
 	private String text;
 
-	public Message(String from, String text) {
+	public Message(String from, String text, String to) {
 		this.from = from;
+		this.to = to;
 		this.text = text;
 	}
 
